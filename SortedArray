@@ -1,0 +1,38 @@
+# Approach:
+# I used binary search to find the first and last position of the target.
+# First, I search for the starting position, and then I search for the ending position.
+# If the target is not in the array, I return [-1, -1].
+
+class Solution:
+    def searchRange(self, nums: List[int], target: int) -> List[int]:
+
+        def findPosition(isFirst):
+            left = 0
+            right = len(nums) - 1
+            position = -1
+
+            while left <= right:
+                mid = (left + right) // 2
+
+                if nums[mid] == target:
+                    position = mid
+                    if isFirst:
+                        right = mid - 1
+                    else:
+                        left = mid + 1
+
+                elif nums[mid] < target:
+                    left = mid + 1
+                else:
+                    right = mid - 1
+
+            return position
+
+        first = findPosition(True)
+        last = findPosition(False)
+
+        return [first, last]
+
+
+# Time Complexity: O(log n)
+# Space Complexity: O(1)
